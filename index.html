@@ -696,7 +696,7 @@
           </div>
           <div>
             <label id="setRepsLabel" class="block text-[12px] text-slate-300 mb-1">Повторения</label>
-            <input id="setRepsInput" type="number" inputmode="numeric" value="12" min="1" max="600" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-sky-500/40 text-white text-sm font-bold outline-none" />
+            <input id="setRepsInput" type="number" inputmode="numeric" value="12" min="1" max="7200" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-sky-500/40 text-white text-sm font-bold outline-none" />
           </div>
         </div>
 
@@ -793,6 +793,71 @@
     </section>
 
     <!-- ================= ЭКРАН s11: ДОСТИЖЕНИЯ И ТИТУЛЫ ================= -->
+    <section id="s14" class="screen space-y-4">
+      <div class="sys-panel p-5 space-y-3">
+        <div>
+          <div class="text-xs font-hud text-sky-400 uppercase mb-1">ПИТАНИЕ</div>
+          <h2 class="text-xl font-bold text-white">План по калориям</h2>
+        </div>
+        <div class="text-xs text-slate-300">Рост, вес и возраст берутся из анкеты (<span id="nuStats"></span>). Это оценка по формуле Миффлина: она не заменяет врача.</div>
+        <div>
+          <div class="text-xs font-hud text-sky-400 uppercase mb-1">ПОЛ</div>
+          <div id="nuSex" class="grid grid-cols-2 gap-2">
+            <button type="button" data-v="m" onclick="setNu('sex','m')" class="py-2 rounded-lg border text-xs font-semibold">Мужской</button>
+            <button type="button" data-v="f" onclick="setNu('sex','f')" class="py-2 rounded-lg border text-xs font-semibold">Женский</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-hud text-sky-400 uppercase mb-1">АКТИВНОСТЬ</div>
+          <div id="nuAct" class="grid grid-cols-2 gap-2">
+            <button type="button" data-v="1.2" onclick="setNu('act',1.2)" class="py-2 rounded-lg border text-xs font-semibold">Сидячая</button>
+            <button type="button" data-v="1.375" onclick="setNu('act',1.375)" class="py-2 rounded-lg border text-xs font-semibold">1–3 тренировки</button>
+            <button type="button" data-v="1.55" onclick="setNu('act',1.55)" class="py-2 rounded-lg border text-xs font-semibold">3–5 тренировок</button>
+            <button type="button" data-v="1.725" onclick="setNu('act',1.725)" class="py-2 rounded-lg border text-xs font-semibold">Каждый день</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-hud text-sky-400 uppercase mb-1">ЦЕЛЬ</div>
+          <div id="nuGoal" class="grid grid-cols-3 gap-2">
+            <button type="button" data-v="cut" onclick="setNu('goal','cut')" class="py-2 rounded-lg border text-xs font-semibold">Похудеть</button>
+            <button type="button" data-v="keep" onclick="setNu('goal','keep')" class="py-2 rounded-lg border text-xs font-semibold">Держать вес</button>
+            <button type="button" data-v="bulk" onclick="setNu('goal','bulk')" class="py-2 rounded-lg border text-xs font-semibold">Набрать</button>
+          </div>
+        </div>
+        <div id="nuPlan" class="p-3 rounded-xl bg-slate-950/80 border border-sky-500/30"></div>
+      </div>
+
+      <div class="sys-panel p-5 space-y-3">
+        <div class="text-xs font-hud text-sky-400 uppercase">СЕГОДНЯ</div>
+        <div id="nuToday"></div>
+        <div id="nuList" class="space-y-2"></div>
+      </div>
+
+      <div class="sys-panel p-5 space-y-3">
+        <div class="text-xs font-hud text-sky-400 uppercase">ДОБАВИТЬ ЕДУ</div>
+        <select id="nuFood" class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-sky-500/30 text-base text-white outline-none"></select>
+        <div class="flex gap-2">
+          <input id="nuGrams" type="number" inputmode="numeric" min="1" max="2000" placeholder="Граммы" class="flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-slate-950 border border-sky-500/30 text-base text-white outline-none">
+          <button onclick="addFoodFromList()" class="sys-btn px-4 py-2.5 rounded-lg text-xs font-bold uppercase">Добавить</button>
+        </div>
+        <div class="text-xs font-hud text-sky-400 uppercase pt-2">ИЛИ ВРУЧНУЮ</div>
+        <input id="nuName" type="text" maxlength="40" placeholder="Название (необязательно)" class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-sky-500/30 text-base text-white outline-none">
+        <div class="grid grid-cols-4 gap-2">
+          <input id="nuK" type="number" inputmode="numeric" placeholder="ккал" class="min-w-0 px-2 py-2.5 rounded-lg bg-slate-950 border border-sky-500/30 text-base text-white outline-none">
+          <input id="nuP" type="number" inputmode="numeric" placeholder="Б" class="min-w-0 px-2 py-2.5 rounded-lg bg-slate-950 border border-sky-500/30 text-base text-white outline-none">
+          <input id="nuF" type="number" inputmode="numeric" placeholder="Ж" class="min-w-0 px-2 py-2.5 rounded-lg bg-slate-950 border border-sky-500/30 text-base text-white outline-none">
+          <input id="nuC" type="number" inputmode="numeric" placeholder="У" class="min-w-0 px-2 py-2.5 rounded-lg bg-slate-950 border border-sky-500/30 text-base text-white outline-none">
+        </div>
+        <button onclick="addFoodManual()" class="w-full py-2.5 rounded-lg bg-slate-950 border border-sky-500/40 text-sm font-semibold text-white">Добавить запись</button>
+        <div class="text-xs text-slate-300">Значения продуктов на 100 г примерные, для точного учёта смотри упаковку.</div>
+      </div>
+
+      <div class="sys-panel p-5 space-y-2">
+        <div class="text-xs font-hud text-sky-400 uppercase">ПОСЛЕДНИЕ 7 ДНЕЙ</div>
+        <div id="nuWeek" class="space-y-1.5"></div>
+      </div>
+    </section>
+
     <section id="s11" class="screen space-y-4">
       <div class="sys-panel p-5">
         <div class="text-xs font-hud text-sky-400 uppercase mb-1">НАГРАДЫ И ЗВАНИЯ</div>
@@ -814,6 +879,16 @@
             <span>Изменить анкету</span>
             <span class="text-sky-400">→</span>
           </button>
+
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+            <div class="text-xs font-hud text-sky-400 uppercase">ГДЕ ТРЕНИРУЕШЬСЯ</div>
+            <div id="settingsHomeGroup" class="grid grid-cols-3 gap-2">
+              <button type="button" data-home="gym" onclick="setHomeMode('gym')" class="py-2 rounded-lg border text-xs font-semibold">Зал</button>
+              <button type="button" data-home="bw" onclick="setHomeMode('bw')" class="py-2 rounded-lg border text-xs font-semibold">Дом без инвентаря</button>
+              <button type="button" data-home="db" onclick="setHomeMode('db')" class="py-2 rounded-lg border text-xs font-semibold">Дом с гантелями</button>
+            </div>
+            <div class="text-xs text-slate-300">Меняет недельную программу и список упражнений в разделе «Тренажёр».</div>
+          </div>
 
           <div class="p-3 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
             <div class="text-xs font-hud text-sky-400 uppercase">УРОВЕНЬ ПОДГОТОВКИ</div>
@@ -863,7 +938,7 @@
 
   <!-- ================= НИЖНЯЯ НАВИГАЦИОННАЯ ПАНЕЛЬ ================= -->
   <nav id="bottomNav" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-[#050b18]/95 backdrop-blur-md border-t border-sky-500/30">
-    <div class="max-w-lg mx-auto grid grid-cols-6 py-1.5 px-0.5">
+    <div class="max-w-lg mx-auto grid grid-cols-7 py-1.5 px-0">
       <button onclick="navigateTo('s3')" data-nav="s3" class="nav-item flex flex-col items-center py-1.5 text-sky-400">
         <span class="text-base">🛡️</span>
         <span class="text-[10.5px] font-semibold mt-0.5">Статус</span>
@@ -883,6 +958,10 @@
       <button onclick="navigateTo('s13')" data-nav="s13" class="nav-item flex flex-col items-center py-1.5 text-slate-300">
         <span class="text-base">🏆</span>
         <span class="text-[10.5px] font-semibold mt-0.5">Друзья</span>
+      </button>
+      <button onclick="navigateTo('s14')" data-nav="s14" class="nav-item flex flex-col items-center py-1.5 text-slate-300">
+        <span class="text-base">🍽️</span>
+        <span class="text-[10px] font-semibold mt-0.5">Питание</span>
       </button>
       <button onclick="navigateTo('s12')" data-nav="s12" class="nav-item flex flex-col items-center py-1.5 text-slate-300">
         <span class="text-base">⚙️</span>
@@ -1269,7 +1348,190 @@
           'Медленно вернитесь в исходное положение.'
         ],
         mistake: 'Не садитесь тазом на пятки — работает только сгибание позвоночника.'
-      }
+      },
+      { id: 'push_up', group: 'Грудь', name: 'Отжимания от пола', primary: 'Грудные мышцы', secondary: 'Трицепс, передняя дельта', equipment: 'none', priZone: 'chest', secZones: ['triceps', 'shoulders'],
+        steps: ['Встаньте в упор лёжа, ладони чуть шире плеч, тело прямое от головы до пяток.', 'На вдохе опуститесь, пока грудь не окажется у пола, локти направлены назад под углом около 45°.', 'На выдохе вытолкните себя вверх до выпрямленных рук.'],
+        mistake: 'Не провисайте в пояснице и не разводите локти строго в стороны. Если трудно, начните с колен.' },
+      { id: 'pike_pushup', group: 'Плечи', name: 'Отжимания уголком', primary: 'Передняя и средняя дельта', secondary: 'Трицепс, верх груди', equipment: 'none', priZone: 'shoulders', secZones: ['triceps', 'chest'],
+        steps: ['Встаньте в упор, поднимите таз вверх так, чтобы тело образовало перевёрнутую букву V.', 'Согните руки и опустите голову к полу между кистей.', 'Вытолкните себя обратно вверх, не меняя положения таза.'],
+        mistake: 'Не опускайтесь на лоб с силой и не уводите локти далеко в стороны.' },
+      { id: 'chair_dips', group: 'Руки', name: 'Обратные отжимания от стула', primary: 'Трицепс', secondary: 'Передняя дельта, грудь', equipment: 'none', priZone: 'triceps', secZones: ['shoulders', 'chest'],
+        steps: ['Обопритесь ладонями о край устойчивого стула позади себя, ноги вытяните вперёд.', 'Согните локти назад и опустите таз вниз до угла около 90° в локтях.', 'Выпрямите руки и вернитесь вверх.'],
+        mistake: 'Держите спину близко к стулу и не опускайтесь слишком глубоко: плечи не должны болеть.' },
+      { id: 'bw_squat', group: 'Ноги', name: 'Приседания с собственным весом', primary: 'Квадрицепс, ягодицы', secondary: 'Задняя поверхность бедра, пресс', equipment: 'none', priZone: 'quads', secZones: ['glutes', 'hamstrings'],
+        steps: ['Встаньте на ширине плеч, носки слегка развёрнуты, руки перед собой.', 'На вдохе отведите таз назад и присядьте до параллели бёдер с полом.', 'На выдохе встаньте, упираясь в пол всей стопой.'],
+        mistake: 'Не отрывайте пятки и не заваливайте колени внутрь.' },
+      { id: 'reverse_lunge', group: 'Ноги', name: 'Обратные выпады', primary: 'Квадрицепс, ягодицы', secondary: 'Задняя поверхность бедра', equipment: 'none', priZone: 'quads', secZones: ['glutes', 'hamstrings'],
+        steps: ['Встаньте прямо, руки на поясе или перед грудью.', 'Сделайте шаг назад и опустите колено задней ноги почти до пола.', 'Оттолкнитесь передней ногой и вернитесь в стойку, затем смените ногу.'],
+        mistake: 'Не наклоняйте корпус вперёд и не позволяйте переднему колену уходить внутрь.' },
+      { id: 'superman', group: 'Спина', name: 'Супермен', primary: 'Разгибатели спины', secondary: 'Ягодицы, задняя дельта', equipment: 'none', priZone: 'lower_back', secZones: ['glutes', 'rear_delt'],
+        steps: ['Лягте на живот, руки вытяните вперёд.', 'Одновременно оторвите от пола руки и ноги и задержитесь на секунду.', 'Плавно опуститесь и повторите.'],
+        mistake: 'Не запрокидывайте голову и не поднимайтесь рывком: движение небольшое и плавное.' },
+      { id: 'wall_sit', group: 'Ноги', name: 'Стульчик у стены', primary: 'Квадрицепс', secondary: 'Ягодицы, икры', equipment: 'none', priZone: 'quads', secZones: ['glutes', 'calves'],
+        steps: ['Прислонитесь спиной к стене и опуститесь так, чтобы бёдра были параллельны полу.', 'Колени над щиколотками, спина прижата к стене.', 'Удерживайте положение заданное время.'],
+        mistake: 'Не опирайтесь руками о бёдра и не давайте коленям выходить вперёд за носки.' },
+      { id: 'mountain_climber', group: 'Пресс', name: 'Скалолаз', primary: 'Пресс и кор', secondary: 'Плечи, сгибатели бедра', equipment: 'none', priZone: 'abs', secZones: ['shoulders', 'quads'],
+        steps: ['Встаньте в упор лёжа на прямых руках, тело прямое.', 'Поочерёдно подтягивайте колени к груди в быстром темпе.', 'Держите таз на одной линии с корпусом.'],
+        mistake: 'Не поднимайте таз высоко и не раскачивайтесь, дыхание ровное.' },
+      { id: 'db_goblet_squat', group: 'Ноги', name: 'Гоблет-присед с гантелью', primary: 'Квадрицепс, ягодицы', secondary: 'Пресс, верх спины', equipment: 'none', priZone: 'quads', secZones: ['glutes', 'abs'],
+        steps: ['Возьмите гантель двумя руками у груди, ноги на ширине плеч.', 'Присядьте вниз, сохраняя прямую спину и локти между коленей.', 'Встаньте, толкаясь всей стопой.'],
+        mistake: 'Не округляйте спину и не отрывайте пятки.' },
+      { id: 'db_row', group: 'Спина', name: 'Тяга гантели одной рукой', primary: 'Широчайшие мышцы', secondary: 'Бицепс, задняя дельта', equipment: 'none', priZone: 'lats', secZones: ['biceps', 'rear_delt'],
+        steps: ['Обопритесь свободной рукой и коленом о скамью или стул, спина прямая.', 'Потяните гантель к поясу, сводя лопатку.', 'Плавно опустите руку и смените сторону после подхода.'],
+        mistake: 'Не разворачивайте корпус и не тяните рывком.' },
+      { id: 'db_floor_press', group: 'Грудь', name: 'Жим гантелей лёжа на полу', primary: 'Грудные мышцы', secondary: 'Трицепс, передняя дельта', equipment: 'none', priZone: 'chest', secZones: ['triceps', 'shoulders'],
+        steps: ['Лягте на пол, согните колени, гантели держите над грудью.', 'Опустите гантели, пока локти не коснутся пола.', 'Выжмите гантели вверх, не блокируя локти.'],
+        mistake: 'Не разводите локти строго в стороны и не бросайте гантели вниз.' },
+      { id: 'db_overhead_ext', group: 'Руки', name: 'Французский жим гантели стоя', primary: 'Трицепс', secondary: 'Верх спины, плечи', equipment: 'none', priZone: 'triceps', secZones: ['shoulders'],
+        steps: ['Возьмите одну гантель двумя руками и поднимите над головой.', 'Согните локти и опустите гантель за голову.', 'Выпрямите руки вверх, локти держите близко к голове.'],
+        mistake: 'Не прогибайтесь в пояснице и не разводите локти.' },
+      { id: 'db_rdl', group: 'Ноги', name: 'Румынская тяга с гантелями', primary: 'Задняя поверхность бедра, ягодицы', secondary: 'Разгибатели спины', equipment: 'none', priZone: 'hamstrings', secZones: ['glutes', 'lower_back'],
+        steps: ['Встаньте прямо, гантели перед бёдрами, колени чуть согнуты.', 'Отведите таз назад и опускайте гантели вдоль ног до растяжения в задней поверхности бедра.', 'Верните корпус вертикально, сжимая ягодицы.'],
+        mistake: 'Спина остаётся прямой: не округляйте поясницу и не приседайте.' },
+      { id: 'donkey_kick', group: 'Для женщин', name: 'Отведение ноги назад на четвереньках', primary: 'Большая ягодичная мышца', secondary: 'Задняя поверхность бедра', equipment: 'none', priZone: 'glutes', secZones: ['hamstrings'],
+        steps: ['Встаньте на четвереньки, ладони под плечами, колени под тазом.', 'Согнув колено под 90°, поднимите ногу пяткой к потолку, сжимая ягодицу.', 'Плавно верните ногу, не касаясь пола, и смените сторону после подхода.'],
+        mistake: 'Не прогибайтесь в пояснице и не раскачивайте корпус: таз остаётся ровным.' },
+      { id: 'fire_hydrant', group: 'Для женщин', name: 'Отведение колена в сторону («гидрант»)', primary: 'Средняя ягодичная мышца', secondary: 'Наружная часть бедра', equipment: 'none', priZone: 'glutes', secZones: [],
+        steps: ['Встаньте на четвереньки, спина прямая.', 'Поднимите согнутую ногу в сторону до уровня таза.', 'Медленно опустите колено и повторите, затем смените ногу.'],
+        mistake: 'Не заваливайте корпус в сторону: двигается только бедро.' },
+      { id: 'clamshell', group: 'Для женщин', name: 'Ракушка лёжа на боку', primary: 'Средняя ягодичная мышца', secondary: 'Наружные ротаторы бедра', equipment: 'none', priZone: 'glutes', secZones: [],
+        steps: ['Лягте на бок, колени согнуты, стопы вместе, голова на руке.', 'Не разъединяя стопы, поднимите верхнее колено вверх.', 'Медленно опустите колено и повторите, затем лягте на другой бок.'],
+        mistake: 'Не откатывайте таз назад: движение небольшое, работает ягодица.' },
+      { id: 'side_leg_raise', group: 'Для женщин', name: 'Отведение ноги лёжа на боку', primary: 'Средняя ягодичная мышца', secondary: 'Наружная часть бедра', equipment: 'none', priZone: 'glutes', secZones: [],
+        steps: ['Лягте на бок, нижняя нога слегка согнута, верхняя прямая.', 'Поднимите верхнюю ногу на 30–45°, носок смотрит вперёд.', 'Плавно опустите ногу и повторите, затем смените сторону.'],
+        mistake: 'Не поднимайте ногу слишком высоко и не заваливайте таз назад.' },
+      { id: 'sumo_squat', group: 'Для женщин', name: 'Сумо-присед', primary: 'Ягодицы и внутренняя часть бедра', secondary: 'Квадрицепс', equipment: 'none', priZone: 'glutes', secZones: ['quads'],
+        steps: ['Встаньте шире плеч, носки развёрнуты наружу, при желании возьмите гантель двумя руками.', 'Присядьте вниз, колени направляя по линии носков.', 'Встаньте, сжимая ягодицы и приводя ноги к центру.'],
+        mistake: 'Не заваливайте колени внутрь и не округляйте спину.' },
+      { id: 'curtsy_lunge', group: 'Для женщин', name: 'Реверанс-выпад', primary: 'Ягодицы', secondary: 'Квадрицепс, приводящие мышцы', equipment: 'none', priZone: 'glutes', secZones: ['quads'],
+        steps: ['Встаньте прямо, руки перед собой.', 'Отведите одну ногу назад по диагонали за другую и опуститесь вниз.', 'Вернитесь в стойку и смените ногу.'],
+        mistake: 'Следите, чтобы колено передней ноги не уходило внутрь, корпус прямой.' },
+      { id: 'single_leg_bridge', group: 'Для женщин', name: 'Ягодичный мостик на одной ноге', primary: 'Ягодицы', secondary: 'Задняя поверхность бедра', equipment: 'none', priZone: 'glutes', secZones: ['hamstrings'],
+        steps: ['Лягте на спину, одна стопа на полу, другая нога вытянута вверх или согнута.', 'Поднимите таз, толкаясь пяткой опорной ноги.', 'Опустите таз без касания пола и повторите, затем смените ногу.'],
+        mistake: 'Не перекашивайте таз в сторону: он остаётся на одной линии.' },
+      { id: 'knee_pushup', group: 'Для женщин', name: 'Отжимания с колен', primary: 'Грудные мышцы', secondary: 'Трицепс, плечи', equipment: 'none', priZone: 'chest', secZones: ['triceps', 'shoulders'],
+        steps: ['Встаньте на колени, ладони чуть шире плеч, корпус прямой от головы до коленей.', 'Опуститесь, пока грудь не окажется у пола.', 'Выжмите себя вверх, не прогибаясь в пояснице.'],
+        mistake: 'Не отводите таз назад и не опускайте голову вниз.' },
+      { id: 'band_squat', group: 'Резинки', name: 'Присед с резинкой над коленями', primary: 'Ягодицы, квадрицепс', secondary: 'Средняя ягодичная', equipment: 'none', priZone: 'glutes', secZones: ['quads'],
+        steps: ['Наденьте петлю резинки выше колен, ноги на ширине плеч.', 'Присядьте, не давая резинке свести колени, и слегка отводите колени наружу.', 'Встаньте, сохраняя натяжение резинки.'],
+        mistake: 'Колени не заваливаются внутрь: резинка должна всё время упираться в них наружу.' },
+      { id: 'band_glute_bridge', group: 'Резинки', name: 'Ягодичный мостик с резинкой', primary: 'Ягодицы', secondary: 'Задняя поверхность бедра', equipment: 'none', priZone: 'glutes', secZones: ['hamstrings'],
+        steps: ['Лягте на спину, резинка над коленями, стопы на ширине таза.', 'Поднимите таз, разводя колени в стороны против сопротивления.', 'Опустите таз без касания пола и повторите.'],
+        mistake: 'Не прогибайтесь в пояснице: усилие идёт через пятки.' },
+      { id: 'band_lateral_walk', group: 'Резинки', name: 'Боковые шаги с резинкой', primary: 'Средняя ягодичная мышца', secondary: 'Наружная часть бедра', equipment: 'none', priZone: 'glutes', secZones: [],
+        steps: ['Наденьте резинку над коленями или на щиколотки, слегка присядьте.', 'Шагайте вбок, сохраняя натяжение, 10–15 шагов в одну сторону.', 'Вернитесь в другую сторону, не сводя ноги полностью.'],
+        mistake: 'Не выпрямляйтесь и не наклоняйте корпус в сторону.' },
+      { id: 'band_good_morning', group: 'Резинки', name: 'Наклоны с резинкой', primary: 'Задняя поверхность бедра, ягодицы', secondary: 'Разгибатели спины', equipment: 'none', priZone: 'hamstrings', secZones: ['glutes', 'lower_back'],
+        steps: ['Встаньте на середину резинки, концы возьмите на плечи.', 'Отведите таз назад и наклоните корпус с прямой спиной.', 'Выпрямитесь, сжимая ягодицы.'],
+        mistake: 'Спина прямая, колени слегка согнуты, не приседайте.' },
+      { id: 'band_row', group: 'Резинки', name: 'Тяга резинки к поясу сидя', primary: 'Широчайшие мышцы', secondary: 'Бицепс, задняя дельта', equipment: 'none', priZone: 'lats', secZones: ['biceps', 'rear_delt'],
+        steps: ['Сядьте, обернув резинку вокруг стоп, концы в руках.', 'Потяните концы к поясу, сводя лопатки.', 'Медленно верните руки вперёд.'],
+        mistake: 'Не отклоняйтесь назад и не поднимайте плечи к ушам.' },
+      { id: 'band_pull_apart', group: 'Резинки', name: 'Разведение резинки перед собой', primary: 'Задняя дельта, середина спины', secondary: 'Трапеции', equipment: 'none', priZone: 'rear_delt', secZones: ['traps'],
+        steps: ['Держите резинку прямыми руками перед грудью на ширине плеч.', 'Разведите руки в стороны, сводя лопатки.', 'Медленно верните руки.'],
+        mistake: 'Не сутультесь и не поднимайте плечи.' },
+      { id: 'band_chest_press', group: 'Резинки', name: 'Жим резинки от груди', primary: 'Грудные мышцы', secondary: 'Трицепс, передняя дельта', equipment: 'none', priZone: 'chest', secZones: ['triceps', 'shoulders'],
+        steps: ['Заведите резинку за спину под лопатки, концы возьмите в руки.', 'Выжмите руки вперёд до выпрямления.', 'Медленно вернитесь к груди.'],
+        mistake: 'Не разводите локти высоко и не округляйте плечи вперёд.' },
+      { id: 'band_shoulder_press', group: 'Резинки', name: 'Жим резинки над головой', primary: 'Дельтовидные мышцы', secondary: 'Трицепс', equipment: 'none', priZone: 'shoulders', secZones: ['triceps'],
+        steps: ['Встаньте на резинку, концы держите на уровне плеч.', 'Выжмите руки вверх над головой.', 'Опустите руки к плечам с контролем.'],
+        mistake: 'Не прогибайтесь в пояснице и держите корпус ровно.' },
+      { id: 'band_bicep_curl', group: 'Резинки', name: 'Сгибания на бицепс с резинкой', primary: 'Бицепс', secondary: 'Предплечья', equipment: 'none', priZone: 'biceps', secZones: ['forearms'],
+        steps: ['Встаньте на середину резинки, концы в руках, локти прижаты.', 'Согните руки, подтягивая кисти к плечам.', 'Медленно опустите руки.'],
+        mistake: 'Не раскачивайте корпус и не уводите локти вперёд.' },
+      { id: 'band_tricep_ext', group: 'Резинки', name: 'Разгибания на трицепс с резинкой', primary: 'Трицепс', secondary: 'Плечи', equipment: 'none', priZone: 'triceps', secZones: ['shoulders'],
+        steps: ['Закрепите резинку сверху или заведите за спину, одну руку согните за головой.', 'Выпрямите руку вниз или вверх против сопротивления.', 'Медленно вернитесь.'],
+        mistake: 'Локоть остаётся на месте, двигается только предплечье.' },
+      // --- НОВЫЕ ГРУППЫ (без иллюстраций, схемы появятся позже) ---
+      // ЯГОДИЦЫ
+      { id: 'glute_bridge', group: 'Ягодицы', name: 'Ягодичный мостик', primary: 'Ягодичные мышцы', secondary: 'Задняя поверхность бедра, пресс', equipment: 'none', priZone: 'glutes', secZones: ['hamstrings'],
+        steps: ['Лягте на спину, согните колени, стопы поставьте на ширине таза недалеко от ягодиц.', 'На выдохе поднимите таз до прямой линии от плеч до коленей и на секунду сильно сожмите ягодицы.', 'Медленно опустите таз, почти не касаясь пола, и повторите.'],
+        mistake: 'Не прогибайтесь в пояснице и не толкайтесь носками: усилие идёт через пятки.' },
+      { id: 'hip_thrust', group: 'Ягодицы', name: 'Ягодичный мост со штангой', primary: 'Ягодичные мышцы', secondary: 'Задняя поверхность бедра, квадрицепс', equipment: 'none', priZone: 'glutes', secZones: ['hamstrings', 'quads'],
+        steps: ['Обопритесь верхней частью спины о скамью, штангу с мягкой накладкой положите на бёдра, стопы на ширине плеч.', 'На выдохе поднимите таз так, чтобы бёдра с корпусом образовали прямую линию, и задержитесь на секунду.', 'Плавно опустите таз вниз, не расслабляя ягодицы, и повторите.'],
+        mistake: 'Не запрокидывайте голову и не переразгибайте поясницу: вверху рёбра опущены, таз слегка подкручен.' },
+      { id: 'bulgarian_split_squat', group: 'Ягодицы', name: 'Болгарские сплит-приседания', primary: 'Ягодичные мышцы', secondary: 'Квадрицепс, приводящие мышцы', equipment: 'none', priZone: 'glutes', secZones: ['quads'],
+        steps: ['Встаньте спиной к скамье, поставьте на неё носок одной ноги, в руках держите гантели.', 'Сделайте шаг вперёд достаточной длины и на вдохе опуститесь вниз, слегка наклонив корпус вперёд.', 'На выдохе вытолкните себя вверх пяткой передней ноги и смените ногу после подхода.'],
+        mistake: 'Не позволяйте колену передней ноги заваливаться внутрь и не делайте слишком короткий шаг.' },
+      { id: 'cable_glute_kickback', group: 'Ягодицы', name: 'Отведение ноги назад в кроссовере', primary: 'Большая ягодичная мышца', secondary: 'Задняя поверхность бедра', equipment: 'none', priZone: 'glutes', secZones: ['hamstrings'],
+        steps: ['Закрепите манжету на щиколотке, встаньте лицом к блоку и обопритесь руками о стойку.', 'На выдохе отведите ногу назад и немного вверх, сжимая ягодицу.', 'Медленно верните ногу, не бросая вес, и после подхода смените ногу.'],
+        mistake: 'Не раскачивайте корпус и не прогибайтесь в пояснице: работает только ягодица.' },
+      { id: 'hip_abduction_machine', group: 'Ягодицы', name: 'Разведение ног в тренажёре', primary: 'Средняя ягодичная мышца', secondary: 'Малая ягодичная мышца', equipment: 'none', priZone: 'glutes', secZones: [],
+        steps: ['Сядьте в тренажёр, прижмите спину к спинке, колени уприте в подушки.', 'На выдохе разведите ноги в стороны до комфортной амплитуды.', 'Медленно сведите ноги обратно, не давая весу ударить.'],
+        mistake: 'Не отрывайте таз от сиденья и не используйте рывок, вес должен двигаться плавно.' },
+
+      // ТРАПЕЦИИ
+      { id: 'barbell_shrug', group: 'Трапеции', name: 'Шраги со штангой', primary: 'Верхняя часть трапеции', secondary: 'Предплечья (хват)', equipment: 'none', priZone: 'traps', secZones: ['forearms'],
+        steps: ['Встаньте прямо, возьмите штангу хватом на ширине плеч, руки выпрямлены.', 'На выдохе поднимите плечи вертикально вверх к ушам и задержитесь на секунду.', 'Медленно опустите плечи вниз, сохраняя прямые руки.'],
+        mistake: 'Не вращайте плечами по кругу и не сгибайте руки: движение только вверх и вниз.' },
+      { id: 'dumbbell_shrug', group: 'Трапеции', name: 'Шраги с гантелями', primary: 'Верхняя часть трапеции', secondary: 'Предплечья (хват)', equipment: 'none', priZone: 'traps', secZones: ['forearms'],
+        steps: ['Встаньте прямо, гантели держите по бокам вдоль корпуса.', 'На выдохе поднимите плечи к ушам, не сгибая руки.', 'Задержитесь на секунду вверху и медленно опустите плечи.'],
+        mistake: 'Не тяните голову вперёд и не берите слишком тяжёлые гантели, если плечи поднимаются рывком.' },
+      { id: 'rack_pull', group: 'Трапеции', name: 'Тяга штанги с плинтов', primary: 'Трапеции и разгибатели спины', secondary: 'Ягодицы, задняя поверхность бедра, предплечья', equipment: 'none', priZone: 'traps', secZones: ['lower_back', 'glutes'],
+        steps: ['Установите штангу на упоры на уровне колен, возьмите хватом чуть шире плеч, спина прямая.', 'Выпрямите корпус, выводя таз вперёд, и сведите лопатки вверху.', 'Контролируемо опустите штангу на упоры и повторите.'],
+        mistake: 'Не округляйте спину и не откидывайтесь назад в конце движения. Начинайте с лёгкого веса.' },
+
+      // ПРЕДПЛЕЧЬЯ
+      { id: 'wrist_curl', group: 'Предплечья', name: 'Сгибание кистей сидя', primary: 'Сгибатели предплечья', secondary: 'Хват', equipment: 'none', priZone: 'forearms', secZones: [],
+        steps: ['Сядьте, положите предплечья на бёдра или скамью ладонями вверх, кисти свисают за край со штангой или гантелями.', 'Опустите вес пальцами вниз до комфортного предела и сожмите его обратно.', 'Согните кисти вверх, не отрывая предплечья от опоры.'],
+        mistake: 'Не помогайте себе движением локтей и плеч: двигаются только кисти.' },
+      { id: 'reverse_wrist_curl', group: 'Предплечья', name: 'Разгибание кистей хватом сверху', primary: 'Разгибатели предплечья', secondary: 'Хват', equipment: 'none', priZone: 'forearms', secZones: [],
+        steps: ['Сядьте, положите предплечья на бёдра ладонями вниз, кисти свисают с лёгким весом.', 'Опустите кисти вниз до комфортного предела.', 'Поднимите кисти вверх, не отрывая предплечья от опоры.'],
+        mistake: 'Берите лёгкий вес: разгибатели слабее сгибателей, спешка перегружает локоть.' },
+      { id: 'reverse_curl', group: 'Предплечья', name: 'Сгибания обратным хватом', primary: 'Плечелучевая мышца', secondary: 'Бицепс, предплечья', equipment: 'none', priZone: 'forearms', secZones: ['biceps'],
+        steps: ['Встаньте прямо, возьмите штангу или гриф хватом сверху на ширине плеч.', 'На выдохе согните руки, прижав локти к корпусу, пока гриф не поднимется к плечам.', 'Медленно опустите вес до полного выпрямления рук.'],
+        mistake: 'Не раскачивайте корпус и не отводите запястья назад: держите кисти в нейтральном положении.' },
+      { id: 'dead_hang', group: 'Предплечья', name: 'Вис на турнике', primary: 'Мышцы хвата и предплечья', secondary: 'Широчайшие, плечи', equipment: 'none', priZone: 'forearms', secZones: ['lats'],
+        steps: ['Возьмитесь за перекладину хватом чуть шире плеч, ладони от себя.', 'Повисните на прямых руках, слегка опустив плечи от ушей.', 'Держитесь заданное время, затем плавно спуститесь на пол.'],
+        mistake: 'Не раскачивайтесь и не расслабляйте плечи полностью: оставайтесь в лёгком напряжении.' },
+
+      // ШЕЯ (все упражнения мягкие, на изометрию)
+      { id: 'neck_flexion_iso', group: 'Шея', name: 'Сгибание шеи с сопротивлением рукой', primary: 'Сгибатели шеи', secondary: 'Мышцы-стабилизаторы', equipment: 'none', priZone: 'neck', secZones: [],
+        steps: ['Сядьте или встаньте прямо, положите ладонь на лоб.', 'Мягко давите лбом в ладонь, не позволяя голове двигаться.', 'Удерживайте напряжение заданное время и плавно расслабьтесь.'],
+        mistake: 'Давите мягко и без рывков. При боли, онемении или головокружении сразу прекратите.' },
+      { id: 'neck_extension_iso', group: 'Шея', name: 'Разгибание шеи с сопротивлением рукой', primary: 'Разгибатели шеи', secondary: 'Верхняя часть трапеции', equipment: 'none', priZone: 'neck', secZones: ['traps'],
+        steps: ['Сядьте или встаньте прямо, сцепите кисти и положите их на затылок.', 'Мягко давите затылком в ладони, не позволяя голове двигаться.', 'Удерживайте напряжение заданное время и плавно расслабьтесь.'],
+        mistake: 'Не запрокидывайте голову назад и не давите резко. При дискомфорте в шее остановитесь.' },
+      { id: 'neck_side_iso', group: 'Шея', name: 'Боковое сопротивление для шеи', primary: 'Боковые мышцы шеи', secondary: 'Лестничные мышцы', equipment: 'none', priZone: 'neck', secZones: [],
+        steps: ['Сядьте или встаньте прямо, положите ладонь на висок.', 'Мягко давите виском в ладонь, не наклоняя голову.', 'Удерживайте напряжение заданное время, затем повторите с другой стороны.'],
+        mistake: 'Не наклоняйте голову к плечу и не поднимайте плечо к уху. Усилие должно быть умеренным.' },
+
+      // КАРДИО (время вводится в минутах)
+      { id: 'treadmill', group: 'Кардио', name: 'Ходьба или бег на дорожке', primary: 'Сердечно-сосудистая система', secondary: 'Ноги, ягодицы', equipment: 'none', priZone: 'cardio', secZones: [],
+        steps: ['Встаньте на полотно, закрепите страховочный ключ и начните с медленной ходьбы.', 'Постепенно увеличьте скорость до комфортной: вы можете говорить короткими фразами.', 'В конце снизьте темп и 2–3 минуты идите шагом.'],
+        mistake: 'Не держитесь за поручни всё время и не ставьте стопу далеко перед собой.' },
+      { id: 'exercise_bike', group: 'Кардио', name: 'Велотренажёр', primary: 'Сердечно-сосудистая система', secondary: 'Квадрицепс, ягодицы', equipment: 'none', priZone: 'cardio', secZones: ['quads'],
+        steps: ['Настройте седло так, чтобы нога в нижней точке почти выпрямлялась, колено слегка согнуто.', 'Крутите педали ровным темпом, держа спину прямой.', 'В конце снизьте сопротивление и покрутите ещё 2 минуты.'],
+        mistake: 'Не сутультесь и не выставляйте колени в стороны. Следите, чтобы седло не было слишком низким.' },
+      { id: 'rowing_machine', group: 'Кардио', name: 'Гребной тренажёр', primary: 'Сердечно-сосудистая система', secondary: 'Спина, ноги, руки', equipment: 'none', priZone: 'cardio', secZones: ['lats'],
+        steps: ['Сядьте, зафиксируйте стопы, возьмите рукоятку прямыми руками.', 'Сначала оттолкнитесь ногами, затем откиньтесь корпусом и подтяните рукоять к низу груди.', 'Верните рукоять в обратном порядке: руки, корпус, ноги.'],
+        mistake: 'Не тяните руками раньше ног и не округляйте спину. Сила идёт от ног.' },
+      { id: 'jump_rope', group: 'Кардио', name: 'Скакалка', primary: 'Сердечно-сосудистая система', secondary: 'Икры, плечи', equipment: 'none', priZone: 'cardio', secZones: ['calves'],
+        steps: ['Подберите скакалку по росту: ручки должны доходить до подмышек, если встать на середину.', 'Прыгайте на носках невысоко, вращая скакалку кистями.', 'Дышите ровно, при усталости делайте паузы.'],
+        mistake: 'Не прыгайте высоко и не вращайте скакалку всей рукой. Прыжки должны быть мягкими.' },
+      { id: 'elliptical', group: 'Кардио', name: 'Эллиптический тренажёр', primary: 'Сердечно-сосудистая система', secondary: 'Ноги, ягодицы, руки', equipment: 'none', priZone: 'cardio', secZones: [],
+        steps: ['Встаньте на педали, возьмитесь за рукоятки и держите спину прямой.', 'Двигайтесь плавно, отталкиваясь ногами, руки работают в такт.', 'В конце снизьте сопротивление и пару минут двигайтесь в лёгком темпе.'],
+        mistake: 'Не наваливайтесь на поручни и не отрывайте пятки от педалей.' },
+
+      // РАСТЯЖКА (время в секундах)
+      { id: 'hamstring_stretch', group: 'Растяжка', name: 'Растяжка задней поверхности бедра', primary: 'Задняя поверхность бедра', secondary: 'Икры, поясница', equipment: 'none', priZone: 'hamstrings', secZones: [],
+        steps: ['Сядьте на пол, одну ногу вытяните вперёд, другую согните.', 'Сохраняя прямую спину, наклонитесь к вытянутой ноге до лёгкого растяжения.', 'Задержитесь без рывков, дыша ровно, затем смените ногу.'],
+        mistake: 'Не округляйте спину и не тянитесь через боль: растяжение должно быть умеренным.' },
+      { id: 'quad_stretch', group: 'Растяжка', name: 'Растяжка квадрицепса стоя', primary: 'Квадрицепс', secondary: 'Сгибатели бедра', equipment: 'none', priZone: 'quads', secZones: [],
+        steps: ['Встаньте прямо, при необходимости обопритесь рукой о стену.', 'Согните ногу и возьмите стопу рукой, подтяните пятку к ягодице.', 'Колени держите рядом, не прогибаясь в пояснице. Затем смените ногу.'],
+        mistake: 'Не отводите колено далеко назад и не прогибайте поясницу.' },
+      { id: 'hip_flexor_stretch', group: 'Растяжка', name: 'Растяжка сгибателей бедра', primary: 'Сгибатели бедра', secondary: 'Квадрицепс', equipment: 'none', priZone: 'quads', secZones: [],
+        steps: ['Встаньте в глубокий выпад с коленом задней ноги на мягкой опоре.', 'Подайте таз вперёд и вниз, держа корпус прямым.', 'Задержитесь, затем смените ногу.'],
+        mistake: 'Не прогибайтесь в пояснице и не выпускайте колено передней ноги за носок.' },
+      { id: 'chest_doorway_stretch', group: 'Растяжка', name: 'Растяжка груди в дверном проёме', primary: 'Грудные мышцы', secondary: 'Передняя дельта', equipment: 'none', priZone: 'chest', secZones: ['shoulders'],
+        steps: ['Встаньте в дверном проёме, согните руки под прямым углом и упритесь предплечьями в косяки.', 'Сделайте небольшой шаг вперёд, пока не почувствуете растяжение в груди.', 'Задержитесь, не прогибая поясницу.'],
+        mistake: 'Не поднимайте локти выше плеч и не тянитесь через боль в плечевом суставе.' },
+      { id: 'child_pose', group: 'Растяжка', name: 'Поза ребёнка', primary: 'Спина и ягодицы', secondary: 'Плечи', equipment: 'none', priZone: 'lats', secZones: [],
+        steps: ['Встаньте на колени, сядьте тазом на пятки.', 'Наклонитесь вперёд и вытяните руки перед собой, лоб опустите на пол.', 'Дышите глубоко и расслабляйте спину на каждом выдохе.'],
+        mistake: 'Не садитесь через боль в коленях: подложите под таз сложенное полотенце.' },
+      { id: 'cat_cow', group: 'Растяжка', name: 'Кошка-корова', primary: 'Мышцы позвоночника', secondary: 'Пресс, плечи', equipment: 'none', priZone: 'lower_back', secZones: ['abs'],
+        steps: ['Встаньте на четвереньки: ладони под плечами, колени под тазом.', 'На выдохе округлите спину и опустите голову, подтягивая живот.', 'На вдохе плавно прогнитесь и поднимите взгляд. Двигайтесь в своём ритме.'],
+        mistake: 'Не делайте резких движений и не прогибайтесь до боли в пояснице.' }
     ];
 
     /* =========================================================================
@@ -1643,11 +1905,13 @@
     const LEVEL_NAMES = { beginner: 'Новичок', intermediate: 'Средний', advanced: 'Опытный' };
 
     // Упражнения, где можно писать подход без внешнего веса
-    const BODYWEIGHT_IDS = new Set(['pullups', 'chest_dips', 'hanging_leg_raises', 'lying_leg_raises', 'crunches', 'plank', 'hyperextension']);
+    const BAND_IDS = new Set(['band_squat', 'band_glute_bridge', 'band_lateral_walk', 'band_good_morning', 'band_row', 'band_pull_apart', 'band_chest_press', 'band_shoulder_press', 'band_bicep_curl', 'band_tricep_ext']);
+    const BODYWEIGHT_IDS = new Set([...BAND_IDS, 'donkey_kick', 'fire_hydrant', 'clamshell', 'side_leg_raise', 'sumo_squat', 'curtsy_lunge', 'single_leg_bridge', 'knee_pushup', 'push_up', 'pike_pushup', 'chair_dips', 'bw_squat', 'reverse_lunge', 'superman', 'glute_bridge', 'pullups', 'chest_dips', 'hanging_leg_raises', 'lying_leg_raises', 'crunches', 'plank', 'hyperextension']);
     // Упражнения на время: вместо повторений записываются секунды
-    const TIMED_IDS = new Set(['plank']);
-    const HEAVY_IDS = new Set(['bench_barbell', 'barbell_squat', 'romanian_deadlift', 'overhead_press', 'barbell_row', 'close_grip_bench']);
-    const ISO_IDS = new Set(['lateral_raises', 'rear_delt_fly', 'face_pull', 'bicep_curl', 'hammer_curl', 'incline_db_curl', 'tricep_pushdown', 'skullcrusher', 'leg_extension', 'leg_curl', 'calf_raise', 'crunches', 'cable_crunches', 'lying_leg_raises', 'hanging_leg_raises', 'plank', 'hyperextension', 'dumbbell_fly']);
+    const CARDIO_IDS = new Set(['treadmill', 'exercise_bike', 'rowing_machine', 'jump_rope', 'elliptical']);
+    const TIMED_IDS = new Set(['wall_sit', 'mountain_climber', 'plank', 'dead_hang', 'neck_flexion_iso', 'neck_extension_iso', 'neck_side_iso', 'hamstring_stretch', 'quad_stretch', 'hip_flexor_stretch', 'chest_doorway_stretch', 'child_pose', 'cat_cow', 'treadmill', 'exercise_bike', 'rowing_machine', 'jump_rope', 'elliptical']);
+    const HEAVY_IDS = new Set(['hip_thrust', 'rack_pull', 'bench_barbell', 'barbell_squat', 'romanian_deadlift', 'overhead_press', 'barbell_row', 'close_grip_bench']);
+    const ISO_IDS = new Set(['cable_glute_kickback', 'hip_abduction_machine', 'wrist_curl', 'reverse_wrist_curl', 'reverse_curl', 'dumbbell_shrug', 'barbell_shrug', 'lateral_raises', 'rear_delt_fly', 'face_pull', 'bicep_curl', 'hammer_curl', 'incline_db_curl', 'tricep_pushdown', 'skullcrusher', 'leg_extension', 'leg_curl', 'calf_raise', 'crunches', 'cable_crunches', 'lying_leg_raises', 'hanging_leg_raises', 'plank', 'hyperextension', 'dumbbell_fly']);
 
     // Ключ дня недели: 0 = воскресенье, 1 = понедельник ... Элемент: [id упражнения, подходов, повторений или время]
     const PROGRAMS = {
@@ -1679,6 +1943,86 @@
         }
       }
     };
+
+
+    // ---------- Дом: без инвентаря и с гантелями ----------
+    const HOME_BW_IDS = new Set([...BAND_IDS, 'donkey_kick', 'fire_hydrant', 'clamshell', 'side_leg_raise', 'sumo_squat', 'curtsy_lunge', 'single_leg_bridge', 'knee_pushup', 'push_up', 'pike_pushup', 'chair_dips', 'bw_squat', 'reverse_lunge', 'superman', 'wall_sit', 'mountain_climber', 'glute_bridge', 'plank', 'crunches', 'lying_leg_raises', 'jump_rope', 'neck_flexion_iso', 'neck_extension_iso', 'neck_side_iso', 'hamstring_stretch', 'quad_stretch', 'hip_flexor_stretch', 'chest_doorway_stretch', 'child_pose', 'cat_cow']);
+    const HOME_DB_IDS = new Set([...HOME_BW_IDS, 'db_goblet_squat', 'db_row', 'db_floor_press', 'db_overhead_ext', 'db_rdl', 'lunges', 'seated_db_press', 'lateral_raises', 'rear_delt_fly', 'bicep_curl', 'hammer_curl', 'dumbbell_shrug', 'wrist_curl', 'reverse_wrist_curl', 'bulgarian_split_squat', 'calf_raise']);
+    const HOME_MODES = { gym: 'Зал', bw: 'Дом без инвентаря', db: 'Дом с гантелями' };
+
+    const HOME_PROGRAMS = {
+      bw: {
+        beginner: {
+          title: 'Дом без инвентаря, всё тело, 3 дня',
+          days: {
+            1: { name: 'Дом A', items: [['push_up', 3, '8'], ['bw_squat', 3, '12'], ['glute_bridge', 3, '15'], ['plank', 3, '30 с']] },
+            3: { name: 'Дом B', items: [['chair_dips', 3, '8'], ['reverse_lunge', 3, '8'], ['superman', 3, '12'], ['crunches', 3, '15']] },
+            5: { name: 'Дом C', items: [['push_up', 3, '10'], ['bw_squat', 3, '15'], ['glute_bridge', 3, '15'], ['lying_leg_raises', 3, '10'], ['wall_sit', 2, '30 с']] }
+          }
+        },
+        intermediate: {
+          title: 'Дом без инвентаря, верх и низ, 4 дня',
+          days: {
+            1: { name: 'Верх A', items: [['push_up', 4, '15'], ['pike_pushup', 3, '8'], ['chair_dips', 3, '12'], ['superman', 3, '15'], ['plank', 3, '45 с']] },
+            2: { name: 'Низ A', items: [['bw_squat', 4, '20'], ['reverse_lunge', 3, '12'], ['glute_bridge', 4, '20'], ['wall_sit', 3, '45 с'], ['lying_leg_raises', 3, '12']] },
+            4: { name: 'Верх B', items: [['push_up', 4, '20'], ['pike_pushup', 4, '10'], ['chair_dips', 3, '15'], ['superman', 3, '15'], ['crunches', 3, '20']] },
+            5: { name: 'Низ B', items: [['reverse_lunge', 4, '12'], ['bw_squat', 4, '25'], ['glute_bridge', 4, '25'], ['wall_sit', 3, '60 с'], ['plank', 3, '60 с']] }
+          }
+        },
+        advanced: {
+          title: 'Дом без инвентаря, сплит, 5 дней',
+          days: {
+            1: { name: 'Грудь и плечи', items: [['push_up', 5, '25'], ['pike_pushup', 4, '12'], ['chair_dips', 4, '20']] },
+            2: { name: 'Ноги', items: [['bw_squat', 5, '30'], ['reverse_lunge', 4, '15'], ['glute_bridge', 4, '30'], ['wall_sit', 3, '90 с']] },
+            3: { name: 'Спина и кор', items: [['superman', 4, '20'], ['lying_leg_raises', 4, '15'], ['crunches', 4, '25'], ['plank', 3, '90 с'], ['mountain_climber', 3, '45 с']] },
+            5: { name: 'Верх B', items: [['push_up', 5, '30'], ['pike_pushup', 4, '15'], ['chair_dips', 4, '25'], ['mountain_climber', 3, '45 с']] },
+            6: { name: 'Ноги B и пресс', items: [['reverse_lunge', 4, '20'], ['bw_squat', 4, '35'], ['glute_bridge', 4, '30'], ['lying_leg_raises', 4, '20'], ['plank', 3, '90 с']] }
+          }
+        }
+      },
+      db: {
+        beginner: {
+          title: 'Дом с гантелями, всё тело, 3 дня',
+          days: {
+            1: { name: 'Дом A', items: [['db_goblet_squat', 3, '10'], ['db_floor_press', 3, '10'], ['db_row', 3, '10'], ['plank', 3, '30 с']] },
+            3: { name: 'Дом B', items: [['db_rdl', 3, '10'], ['seated_db_press', 3, '10'], ['bicep_curl', 2, '12'], ['crunches', 3, '15']] },
+            5: { name: 'Дом C', items: [['lunges', 3, '10'], ['db_floor_press', 3, '10'], ['db_row', 3, '10'], ['lateral_raises', 2, '12'], ['db_overhead_ext', 2, '12'], ['lying_leg_raises', 3, '10']] }
+          }
+        },
+        intermediate: {
+          title: 'Дом с гантелями, верх и низ, 4 дня',
+          days: {
+            1: { name: 'Верх A', items: [['db_floor_press', 4, '8-10'], ['db_row', 4, '10'], ['seated_db_press', 3, '10'], ['lateral_raises', 3, '12'], ['db_overhead_ext', 3, '12'], ['bicep_curl', 3, '12']] },
+            2: { name: 'Низ A', items: [['db_goblet_squat', 4, '12'], ['db_rdl', 3, '10'], ['lunges', 3, '10'], ['calf_raise', 4, '15'], ['plank', 3, '45 с']] },
+            4: { name: 'Верх B', items: [['db_floor_press', 4, '10'], ['db_row', 4, '10'], ['seated_db_press', 3, '10'], ['rear_delt_fly', 3, '15'], ['hammer_curl', 3, '10'], ['db_overhead_ext', 3, '12']] },
+            5: { name: 'Низ B', items: [['bulgarian_split_squat', 3, '10'], ['db_rdl', 4, '10'], ['glute_bridge', 3, '20'], ['calf_raise', 3, '15'], ['lying_leg_raises', 3, '12']] }
+          }
+        },
+        advanced: {
+          title: 'Дом с гантелями, сплит, 5 дней',
+          days: {
+            1: { name: 'Грудь и трицепс', items: [['db_floor_press', 5, '8'], ['push_up', 4, '20'], ['db_overhead_ext', 4, '10'], ['chair_dips', 3, '15']] },
+            2: { name: 'Спина и бицепс', items: [['db_row', 5, '8-10'], ['superman', 3, '15'], ['dumbbell_shrug', 3, '15'], ['bicep_curl', 4, '10'], ['hammer_curl', 3, '10']] },
+            3: { name: 'Ноги', items: [['db_goblet_squat', 5, '10'], ['bulgarian_split_squat', 4, '10'], ['db_rdl', 4, '10'], ['calf_raise', 4, '15']] },
+            5: { name: 'Плечи и руки', items: [['seated_db_press', 4, '8-10'], ['lateral_raises', 4, '15'], ['rear_delt_fly', 3, '15'], ['hammer_curl', 3, '10'], ['wrist_curl', 3, '15']] },
+            6: { name: 'Ноги B и пресс', items: [['lunges', 4, '12'], ['db_rdl', 3, '12'], ['glute_bridge', 4, '25'], ['lying_leg_raises', 4, '15'], ['plank', 3, '60 с']] }
+          }
+        }
+      }
+    };
+
+    function homeSet() {
+      return state.homeMode === 'bw' ? HOME_BW_IDS : (state.homeMode === 'db' ? HOME_DB_IDS : null);
+    }
+
+    function setHomeMode(m) {
+      if (!HOME_MODES[m]) return;
+      state.homeMode = m;
+      state.questSig = '';
+      saveState();
+      renderSettings();
+      showToast('МЕСТО ТРЕНИРОВОК', HOME_MODES[m] + ': ' + programOf(state.levelType).title);
+    }
 
     // Задания дня: [текст, XP, характеристика]
     const QUEST_TEMPLATES = {
@@ -1729,7 +2073,8 @@
     }
 
     function programOf(level) {
-      return PROGRAMS[level] || PROGRAMS.beginner;
+      const set = (state.homeMode === 'bw' || state.homeMode === 'db') ? HOME_PROGRAMS[state.homeMode] : PROGRAMS;
+      return set[level] || set.beginner;
     }
 
     function workoutFor(dateStr) {
@@ -1768,6 +2113,27 @@
       out.weight = num(obj.weight, out.weight, 35, 250);
       out.goal = str(obj.goal, out.goal, 80);
       out.levelType = LEVEL_NAMES[obj.levelType] ? obj.levelType : 'beginner';
+      out.homeMode = ['gym', 'bw', 'db'].includes(obj.homeMode) ? obj.homeMode : 'gym';
+      {
+        const n = (obj.nutrition && typeof obj.nutrition === 'object') ? obj.nutrition : {};
+        out.nutrition.sex = n.sex === 'f' ? 'f' : 'm';
+        out.nutrition.act = [1.2, 1.375, 1.55, 1.725].includes(Number(n.act)) ? Number(n.act) : 1.55;
+        out.nutrition.goal = ['cut', 'keep', 'bulk'].includes(n.goal) ? n.goal : 'keep';
+        const log = {};
+        if (n.log && typeof n.log === 'object') {
+          Object.keys(n.log).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-60).forEach(k => {
+            if (!Array.isArray(n.log[k])) return;
+            log[k] = n.log[k].slice(0, 60).map(e => ({
+              t: str(e && e.t, '', 40),
+              k: Math.round(num(e && e.k, 0, 0, 10000)),
+              p: Math.round(num(e && e.p, 0, 0, 1000)),
+              f: Math.round(num(e && e.f, 0, 0, 1000)),
+              c: Math.round(num(e && e.c, 0, 0, 2000))
+            }));
+          });
+        }
+        out.nutrition.log = log;
+      }
       out.level = Math.floor(num(obj.level, 1, 1, 99));
       out.xp = Math.floor(num(obj.xp, 0, 0, 1000000));
       out.streak = Math.floor(num(obj.streak, 0, 0, 100000));
@@ -2032,6 +2398,10 @@
     }
 
     function renderSettings() {
+      document.querySelectorAll('#settingsHomeGroup button').forEach(b => {
+        const on = b.dataset.home === state.homeMode;
+        b.className = 'py-2 rounded-lg border text-xs font-semibold ' + (on ? 'border-sky-400 bg-sky-500/25 text-white' : 'border-slate-700 bg-slate-950/70 text-slate-200');
+      });
       document.querySelectorAll('#settingsLevelGroup button').forEach(b => {
         const on = b.dataset.lvl === state.levelType;
         b.className = 'py-2 rounded-lg border text-xs font-semibold ' + (on ? 'border-sky-400 bg-sky-500/25 text-white' : 'border-slate-700 bg-slate-950/70 text-slate-200');
@@ -2078,6 +2448,8 @@
       questSig: '',
       boards: [],
       activeBoard: '',
+      homeMode: 'gym',
+      nutrition: { sex: 'm', act: 1.55, goal: 'keep', log: {} },
       updatedAt: 0,
       stats: { str: 10, end: 10, agi: 10, wil: 10 },
       lastDay: todayStr(),
@@ -2196,6 +2568,7 @@
       if (screenId === 's9') renderStatistics();
       if (screenId === 's10') renderRankLadder();
       if (screenId === 's13') { renderBoard(); loadBoard(); }
+      if (screenId === 's14') renderNutrition();
       if (screenId === 's11') renderAchievements();
       if (screenId === 's12') renderSettings();
 
@@ -2463,7 +2836,7 @@
     /* =========================================================================
        8. РЕЖИМ ТРЕНАЖЁРА: КАРТА МЫШЦ (s6), СПИСОК (s7), 3/4 ГИД (s8)
        ========================================================================= */
-    const MUSCLE_GROUPS = ['Грудь', 'Спина', 'Ноги', 'Плечи', 'Руки', 'Пресс'];
+    const MUSCLE_GROUPS = ['Грудь', 'Спина', 'Ноги', 'Плечи', 'Руки', 'Пресс', 'Ягодицы', 'Трапеции', 'Предплечья', 'Шея', 'Кардио', 'Растяжка', 'Для женщин', 'Резинки'];
 
     function renderGymMap() {
       renderTodayCard('todayCardS6');
@@ -2471,7 +2844,8 @@
       if (lbl) lbl.textContent = `${EXERCISES_DB.length} упражнений`;
       const container = document.getElementById('muscleGroupButtons');
       container.innerHTML = MUSCLE_GROUPS.map(g => {
-        const count = EXERCISES_DB.filter(e => e.group === g).length;
+        const hs = homeSet();
+        const count = EXERCISES_DB.filter(e => e.group === g && (!hs || hs.has(e.id))).length;
         return `
           <button onclick="openMuscleGroup('${g}')" class="py-2.5 px-2 rounded-lg bg-slate-900/90 border border-sky-500/35 hover:border-orange-400 text-center transition-all">
             <div class="text-xs font-bold text-white">${g}</div>
@@ -2491,16 +2865,17 @@
     function exImgUrl(id) { return EX_IMG_DATA[id] || ''; }
 
     function renderExerciseList(groupName) {
-      const items = EXERCISES_DB.filter(e => e.group === groupName);
+      const hs = homeSet();
+      const items = EXERCISES_DB.filter(e => e.group === groupName && (!hs || hs.has(e.id)));
       document.getElementById('selectedGroupTitle').textContent = groupName;
       document.getElementById('groupCountBadge').textContent = `${items.length} УПРАЖНЕНИЙ`;
 
       const container = document.getElementById('exerciseListContainer');
-      container.innerHTML = items.map(ex => `
+      container.innerHTML = !items.length ? '<div class="text-sm text-slate-300 p-3">Для режима «' + HOME_MODES[state.homeMode] + '» в этой группе пока нет упражнений. Переключи режим в настройках.</div>' : items.map(ex => `
         <div onclick="openExerciseDetail('${ex.id}')" class="p-3 rounded-xl bg-slate-950/90 border border-sky-500/30 hover:border-orange-400 cursor-pointer flex items-center justify-between gap-3 transition-all">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-16 h-12 rounded-lg bg-[#040a17] border border-sky-500/30 overflow-hidden shrink-0" ${EXERCISE_IMAGES.has(ex.id) ? `style="background:url('${exImgUrl(ex.id)}') 2% 62%/200% auto no-repeat"` : ''}>
-              ${EXERCISE_IMAGES.has(ex.id) ? '' : renderIsometricAnatomySVG(ex, 0.35)}
+              ${EXERCISE_IMAGES.has(ex.id) ? '' : '<div class="w-full h-full flex items-center justify-center text-[11px] font-hud text-sky-400">' + esc(ex.group.slice(0, 3).toUpperCase()) + '</div>'}
             </div>
             <div class="min-w-0">
               <div class="text-sm font-bold text-white truncate">${ex.name}</div>
@@ -2552,8 +2927,11 @@
         return;
       }
       const vp = document.getElementById('exSvgViewport');
-      vp.className = 'w-full aspect-[16/10] flex items-center justify-center p-1';
-      vp.innerHTML = renderIsometricAnatomySVG(activeExercise, currentPhase);
+      document.getElementById('exPhaseControls').hidden = true;
+      document.getElementById('exPhaseIndicator').textContent = 'ИЛЛЮСТРАЦИЯ СКОРО';
+      vp.className = 'w-full aspect-[16/10] flex flex-col items-center justify-center gap-1 p-3 text-center border border-dashed border-sky-500/40 rounded-xl';
+      vp.innerHTML = '<div class="text-sm font-hud text-sky-400">' + esc(activeExercise.group.toUpperCase()) + '</div><div class="text-xs text-slate-300">Схема этого упражнения появится позже. Выполняйте по описанию ниже.</div>';
+      return;
 
       const isStart = pct < 15 && !autoCycleRaf;
       const isFinish = pct > 85 && !autoCycleRaf;
@@ -2615,7 +2993,7 @@
     const MAX_REWARDED_SETS = 6;
     const DAILY_SET_XP_CAP = 300;
     const MIN_SET_SCORE = 3;
-    const GROUP_STAT = { 'Грудь': 'str', 'Спина': 'str', 'Плечи': 'str', 'Руки': 'str', 'Ноги': 'end', 'Пресс': 'wil' };
+    const GROUP_STAT = { 'Грудь': 'str', 'Спина': 'str', 'Плечи': 'str', 'Руки': 'str', 'Ноги': 'end', 'Пресс': 'wil', 'Ягодицы': 'end', 'Трапеции': 'str', 'Предплечья': 'str', 'Шея': 'wil', 'Кардио': 'end', 'Растяжка': 'agi', 'Для женщин': 'end', 'Резинки': 'str' };
 
     // Условная нагрузка подхода: для веса с гантелью/штангой это вес × (1 + повторы/30), для упражнений с весом тела берём 60% массы
     function setScore(ex, w, r) {
@@ -2625,6 +3003,7 @@
     }
 
     function formatSet(ex, w, r) {
+      if (CARDIO_IDS.has(ex.id)) return `${Math.round(r / 6) / 10} мин`;
       if (TIMED_IDS.has(ex.id)) return `${r} с`;
       if (BODYWEIGHT_IDS.has(ex.id)) return w > 0 ? `+${w} кг × ${r}` : `${r} повт.`;
       return `${w} кг × ${r}`;
@@ -2632,6 +3011,7 @@
 
     // XP растёт с нагрузкой: 3 за подход плюс до 37 за вес и повторения. Слишком лёгкие подходы XP не дают
     function calcSetXp(ex, w, r) {
+      if (CARDIO_IDS.has(ex.id)) return r >= 300 ? Math.round(3 + Math.min(37, (r / 60) * 1.2)) : 0;
       if (TIMED_IDS.has(ex.id)) return r >= 10 ? Math.round(3 + Math.min(27, r / 4)) : 0;
       if (setScore(ex, w, r) < MIN_SET_SCORE) return 0;
       const base = BODYWEIGHT_IDS.has(ex.id) ? state.weight * 0.6 + w : w;
@@ -2658,19 +3038,20 @@
       const timed = TIMED_IDS.has(ex.id);
       const bw = BODYWEIGHT_IDS.has(ex.id);
       document.getElementById('setWeightWrap').hidden = timed;
-      document.getElementById('setWeightLabel').textContent = bw ? 'Доп. вес (кг), 0 без отягощения' : 'Вес (кг)';
-      document.getElementById('setRepsLabel').textContent = timed ? 'Секунды' : 'Повторения';
+      document.getElementById('setWeightLabel').textContent = BAND_IDS.has(ex.id) ? 'Усилие резинки (кг), можно 0' : (bw ? 'Доп. вес (кг), 0 без отягощения' : 'Вес (кг)');
+      document.getElementById('setRepsLabel').textContent = CARDIO_IDS.has(ex.id) ? 'Минуты' : (timed ? 'Секунды' : 'Повторения');
 
       const last = [...state.gymLogs].reverse().find(l => l.exId === ex.id);
       const plan = planItem(ex.id);
       document.getElementById('setWeightInput').value = last ? last.weight : (bw || timed ? 0 : 20);
-      document.getElementById('setRepsInput').value = last ? last.reps : (plan ? maxRepsOf(plan[2]) : (timed ? 30 : 10));
+      document.getElementById('setRepsInput').value = CARDIO_IDS.has(ex.id) ? (last ? Math.max(1, Math.round(last.reps / 60)) : 20) : (last ? last.reps : (plan ? maxRepsOf(plan[2]) : (timed ? 30 : 10)));
       renderExerciseHistory(ex);
     }
 
     function suggestNext(ex, sess, plan) {
       const sets = sess.sets;
       const w = sets[sets.length - 1].weight;
+      if (CARDIO_IDS.has(ex.id)) return 'Попробуй добавить 2–5 минут или немного поднять темп.';
       if (TIMED_IDS.has(ex.id)) return 'Попробуй продержаться на 5–10 секунд дольше.';
       const target = plan ? maxRepsOf(plan[2]) : 10;
       if (BODYWEIGHT_IDS.has(ex.id) && w === 0) {
@@ -2710,15 +3091,15 @@
       const bw = BODYWEIGHT_IDS.has(ex.id);
 
       let weight = timed ? 0 : Number(document.getElementById('setWeightInput').value);
-      let reps = Math.floor(Number(document.getElementById('setRepsInput').value));
+      let reps = Math.floor(Number(document.getElementById('setRepsInput').value) * (CARDIO_IDS.has(ex.id) ? 60 : 1));
       if (!Number.isFinite(weight) || weight < 0) weight = 0;
       weight = Math.min(500, Math.round(weight * 10) / 10);
       if (!Number.isFinite(reps) || reps < 1) {
         showToast(timed ? 'УКАЖИ ВРЕМЯ' : 'УКАЖИ ПОВТОРЕНИЯ', 'Введи число больше нуля.');
         return;
       }
-      reps = Math.min(timed ? 600 : 100, reps);
-      if (!bw && weight <= 0) {
+      reps = Math.min(CARDIO_IDS.has(ex.id) ? 7200 : (timed ? 600 : 100), reps);
+      if (!bw && !timed && weight <= 0) {
         showToast('УКАЖИ ВЕС', 'Для этого упражнения нужен рабочий вес больше нуля.');
         return;
       }
@@ -2959,6 +3340,117 @@
     }
 
     let toastTimeout = null;
+
+    // ---------- Питание: норма и дневник ----------
+    const FOODS = [
+      ['Куриная грудка варёная', 165, 31, 3.6, 0], ['Говядина постная варёная', 190, 29, 8, 0], ['Лосось', 208, 20, 13, 0], ['Тунец консервированный', 96, 21, 1, 0],
+      ['Яйцо куриное', 155, 13, 11, 1], ['Творог 5%', 121, 17, 5, 2], ['Греческий йогурт', 73, 10, 2, 4], ['Молоко 2,5%', 52, 3, 2.5, 4.7], ['Сыр твёрдый', 350, 25, 27, 0],
+      ['Рис варёный', 130, 2.7, 0.3, 28], ['Гречка варёная', 110, 4.2, 1.1, 21], ['Макароны варёные', 158, 5.8, 0.9, 31], ['Картофель варёный', 86, 1.9, 0.1, 20],
+      ['Овсянка сухая', 370, 13, 7, 60], ['Хлеб', 250, 8, 3, 49], ['Банан', 89, 1.1, 0.3, 23], ['Яблоко', 52, 0.3, 0.2, 14],
+      ['Оливковое масло', 884, 0, 100, 0], ['Арахисовая паста', 600, 25, 50, 20], ['Миндаль', 579, 21, 50, 22], ['Протеин (порошок)', 380, 75, 6, 10]
+    ];
+
+    function nuPlan() {
+      const n = state.nutrition;
+      const bmr = 10 * state.weight + 6.25 * state.height - 5 * state.age + (n.sex === 'f' ? -161 : 5);
+      const tdee = bmr * n.act;
+      const mult = n.goal === 'cut' ? 0.85 : (n.goal === 'bulk' ? 1.1 : 1);
+      const kcal = Math.max(1200, Math.round(tdee * mult / 10) * 10);
+      const p = Math.round(state.weight * (n.goal === 'cut' ? 2 : 1.8));
+      const f = Math.round(state.weight * 0.9);
+      const c = Math.max(0, Math.round((kcal - p * 4 - f * 9) / 4));
+      return { tdee: Math.round(tdee), kcal, p, f, c };
+    }
+
+    function nuDayTotals(day) {
+      const list = state.nutrition.log[day] || [];
+      return list.reduce((a, e) => ({ k: a.k + e.k, p: a.p + e.p, f: a.f + e.f, c: a.c + e.c }), { k: 0, p: 0, f: 0, c: 0 });
+    }
+
+    function setNu(key, v) {
+      state.nutrition[key] = v;
+      saveState();
+      renderNutrition();
+    }
+
+    function nuPush(entry) {
+      const day = todayStr();
+      if (!state.nutrition.log[day]) state.nutrition.log[day] = [];
+      if (state.nutrition.log[day].length >= 60) { showToast('ПИТАНИЕ', 'За день можно добавить не больше 60 записей.'); return; }
+      state.nutrition.log[day].push(entry);
+      saveState();
+      renderNutrition();
+    }
+
+    function addFoodFromList() {
+      const f = FOODS[Number(document.getElementById('nuFood').value)];
+      const g = Math.floor(Number(document.getElementById('nuGrams').value));
+      if (!f || !(g > 0) || g > 2000) { showToast('ПИТАНИЕ', 'Выбери продукт и укажи граммы от 1 до 2000.'); return; }
+      const k = g / 100;
+      nuPush({ t: f[0] + ' ' + g + ' г', k: Math.round(f[1] * k), p: Math.round(f[2] * k), f: Math.round(f[3] * k), c: Math.round(f[4] * k) });
+      document.getElementById('nuGrams').value = '';
+    }
+
+    function addFoodManual() {
+      const v = id => Math.max(0, Math.min(10000, Math.round(Number(document.getElementById(id).value) || 0)));
+      const k = v('nuK');
+      if (!(k > 0)) { showToast('ПИТАНИЕ', 'Укажи калории.'); return; }
+      const t = document.getElementById('nuName').value.trim().slice(0, 40) || 'Запись';
+      nuPush({ t, k, p: Math.min(1000, v('nuP')), f: Math.min(1000, v('nuF')), c: Math.min(2000, v('nuC')) });
+      ['nuName', 'nuK', 'nuP', 'nuF', 'nuC'].forEach(id => { document.getElementById(id).value = ''; });
+    }
+
+    function removeFood(i) {
+      const list = state.nutrition.log[todayStr()] || [];
+      list.splice(i, 1);
+      saveState();
+      renderNutrition();
+    }
+
+    function nuBar(label, val, target, color) {
+      const pct = target > 0 ? Math.min(100, Math.round(val / target * 100)) : 0;
+      return `<div><div class="flex justify-between text-xs text-slate-200 mb-0.5"><span>${label}</span><span>${val} / ${target}</span></div><div class="h-2 rounded bg-slate-800 overflow-hidden"><div style="width:${pct}%;background:${color}" class="h-full"></div></div></div>`;
+    }
+
+    function renderNutrition() {
+      const n = state.nutrition;
+      document.getElementById('nuStats').textContent = `${state.height} см, ${state.weight} кг, ${state.age} лет`;
+      const mark = (id, val) => document.querySelectorAll('#' + id + ' button').forEach(b => {
+        const on = Number(b.dataset.v) === Number(val) || b.dataset.v === String(val);
+        b.className = 'py-2 rounded-lg border text-xs font-semibold ' + (on ? 'border-sky-400 bg-sky-500/25 text-white' : 'border-slate-700 bg-slate-950/70 text-slate-200');
+      });
+      mark('nuSex', n.sex); mark('nuAct', n.act); mark('nuGoal', n.goal);
+
+      const plan = nuPlan();
+      document.getElementById('nuPlan').innerHTML =
+        `<div class="text-xs text-slate-300">Поддержание веса: ${plan.tdee} ккал</div>` +
+        `<div class="text-2xl font-extrabold text-white mt-1">${plan.kcal} <span class="text-sm font-semibold text-slate-300">ккал в день</span></div>` +
+        `<div class="text-sm text-slate-200 mt-1">Белки ${plan.p} г · Жиры ${plan.f} г · Углеводы ${plan.c} г</div>`;
+
+      const today = nuDayTotals(todayStr());
+      document.getElementById('nuToday').innerHTML = '<div class="space-y-2">' +
+        nuBar('Калории', today.k, plan.kcal, '#38bdf8') + nuBar('Белки', today.p, plan.p, '#34d399') +
+        nuBar('Жиры', today.f, plan.f, '#fbbf24') + nuBar('Углеводы', today.c, plan.c, '#a78bfa') +
+        `<div class="text-xs text-slate-300">${today.k <= plan.kcal ? 'Осталось ' + (plan.kcal - today.k) + ' ккал' : 'Выше нормы на ' + (today.k - plan.kcal) + ' ккал'}</div></div>`;
+
+      const list = n.log[todayStr()] || [];
+      document.getElementById('nuList').innerHTML = list.length ? list.map((e, i) =>
+        `<div class="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2"><div class="flex-1 min-w-0"><div class="text-sm text-white truncate">${esc(e.t)}</div><div class="text-xs text-slate-300">${e.k} ккал · Б ${e.p} · Ж ${e.f} · У ${e.c}</div></div><button onclick="removeFood(${i})" aria-label="Удалить" class="w-8 h-8 rounded-md border border-red-500/40 text-red-300 text-sm shrink-0">✕</button></div>`).join('')
+        : '<div class="text-xs text-slate-300">Сегодня записей нет.</div>';
+
+      const sel = document.getElementById('nuFood');
+      if (!sel.options.length) sel.innerHTML = FOODS.map((f, i) => `<option value="${i}">${esc(f[0])} (${f[1]} ккал/100 г)</option>`).join('');
+
+      let wk = '';
+      for (let i = 6; i >= 0; i--) {
+        const d = addDays(todayStr(), -i);
+        const t = nuDayTotals(d);
+        const pct = Math.min(100, Math.round(t.k / plan.kcal * 100));
+        wk += `<div class="flex items-center gap-2 text-xs text-slate-200"><span class="w-12 shrink-0">${fmtShort(d)}</span><div class="flex-1 h-2 rounded bg-slate-800 overflow-hidden"><div class="h-full" style="width:${pct}%;background:#38bdf8"></div></div><span class="w-14 text-right shrink-0">${t.k || '—'}</span></div>`;
+      }
+      document.getElementById('nuWeek').innerHTML = wk;
+    }
+
     function showToast(title, msg) {
       const el = document.getElementById('sysToast');
       document.getElementById('sysToastTitle').textContent = title;
